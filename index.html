@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot balanceador de bola: modelo 3D con 2 servos</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Robot balanceador de bola: modelo 3D con 2 servos</h1>
+  <p>Panel táctil resistivo de 8.4 pulgadas, ESP32-S3 y dos servomotores MG995. Arrastra para girar, rueda o pellizco para acercar.</p>
+</header>
+<main>
+  <aside id="panel">
+    <h2>Simulación</h2>
+    <button id="btnSim">Iniciar simulación (15 s)</button>
+    <div id="simInfo" class="info"></div>
+
+    <h2>Vista y ayudas</h2>
+    <button data-v="iso">Isométrica</button><button data-v="top">Superior</button><button data-v="front">Frontal</button>
+    <button id="btnEtq">Nombres de componentes</button>
+    <button id="btnEsq">Esquemático eléctrico</button>
+
+    <h2>Componentes visibles</h2>
+    <button id="bTodos">Todos</button><button id="bNinguno">Ninguno</button>
+    <button id="bMec">Solo mecánicos</button><button id="bEle">Solo electrónicos</button>
+    <button id="bImp">Solo piezas a imprimir</button>
+    <div id="lista" class="lista"></div>
+    <p class="leyenda"><span class="chip verde"></span> Verde: pieza para imprimir en 3D</p>
+  </aside>
+  <div id="stage">
+    <div id="vista3d"></div>
+    <svg id="ov"></svg>
+    <div id="etq"></div>
+    <div id="esquema" class="oculto"></div>
+  </div>
+</main>
+
+<!-- Librerías (copias locales, sin internet) -->
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<!-- Partes del modelo, en este orden -->
+<script src="js/01-config-medidas-del-panel.js"></script>
+<script src="js/02-materiales-y-ayudas.js"></script>
+<script src="js/03-escena-camara-controles.js"></script>
+<script src="js/04-mecanica-base-columnas-pivote.js"></script>
+<script src="js/05-mecanica-plataforma-cruz-bandeja.js"></script>
+<script src="js/06-servos-soportes-brazos-bielas.js"></script>
+<script src="js/07-electronica-panel-esp32-fuente.js"></script>
+<script src="js/08-simulacion-bola-pid-15s.js"></script>
+<script src="js/09-etiquetas-nombres.js"></script>
+<script src="js/10-panel-visibilidad-componentes.js"></script>
+<script src="js/11-esquematico-electrico.js"></script>
+<script src="js/12-principal-bucle-y-botones.js"></script>
+</body>
+</html>

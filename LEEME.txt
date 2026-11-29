@@ -1,0 +1,24 @@
+ROBOT BALANCEADOR DE BOLA (2 servos) - MODELO 3D
+================================================
+Cómo abrirlo: en VS Code abre esta carpeta y usa la extensión "Live Server" sobre index.html,
+o haz doble clic en index.html. No necesita internet (las librerías están en lib/).
+
+MAPA DE ARCHIVOS (qué tocar según lo que quieras cambiar)
+index.html ................................ Une todas las partes y define los botones y paneles.
+css/estilos.css ........................... Aspecto de la página (grises, blancos, negros; verde solo para piezas impresas).
+js/01-config-medidas-del-panel.js ......... TODAS las medidas, calculadas desde el panel táctil.
+js/02-materiales-y-ayudas.js .............. Colores y funciones para crear cajas, cilindros y esferas.
+js/03-escena-camara-controles.js .......... Escena, luces, cámara, vistas (isométrica/superior/frontal) y giro.
+js/04-mecanica-base-columnas-pivote.js .... Tablero, columnas, zona de electrónica, pivote central.
+js/05-mecanica-plataforma-cruz-bandeja.js . Plataforma impresa: cruz y bandeja del panel.
+js/06-servos-soportes-brazos-bielas.js .... Servos MG995, soportes, brazos, bielas y rótulas.
+js/07-electronica-panel-esp32-fuente.js ... Panel táctil, ESP32-S3, regleta, entrada DC, condensador, cinta, fuente.
+js/08-simulacion-bola-pid-15s.js .......... Bola, PID y movimiento de los servos (velocidad y duración de 15 s).
+js/09-etiquetas-nombres.js ................ Botón "Nombres de componentes".
+js/10-panel-visibilidad-componentes.js .... Lista de componentes y filtros (mecánicos, electrónicos, impresas).
+js/11-esquematico-electrico.js ............ Esquemático con los pines del ESP32-S3.
+js/12-principal-bucle-y-botones.js ......... Botones y bucle principal (debe cargarse al final).
+lib/ ...................................... Three.js r128 y OrbitControls (copias locales).
+
+PIEZAS EN VERDE (para imprimir en 3D): plataforma (cruz y bandeja), brazos de los servos,
+soportes de los servos y columna del pivote.
