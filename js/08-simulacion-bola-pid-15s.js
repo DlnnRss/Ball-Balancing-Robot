@@ -76,7 +76,7 @@
   function f(n) { return (n < 0 ? '−' : '+') + Math.abs(n).toFixed(1); }
   S.text = function () {
     return (S.on ? 'Simulando: ' + S.t.toFixed(1) + ' / ' + DUR + ' s' : 'Simulación detenida') +
-      ' · Bola X ' + f(S.bx) + ' mm, Z ' + f(S.bz) + ' mm · Servo X ' + f(S.sv[0]) + '°, Servo Z ' + f(S.sv[1]) +
-      '° · Panel X ' + f(S.tx / rad) + '°, Z ' + f(S.tz / rad) + '°';
+      ' · Bola X ' + f(S.bx) + ' mm, Y ' + f(S.bz) + ' mm · Servo X ' + f(S.sv[0]) + '°, Servo Y ' + f(S.sv[1]) +
+      '° (+ = el brazo sube) · Lado +X del panel ' + f(S.tz / rad) + '°, lado +Y ' + f(-S.tx / rad) + '°';
   };
 })();

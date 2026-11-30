@@ -8,7 +8,10 @@
     b.onclick = function () { APP.setView(b.getAttribute('data-v')); };
   });
   $('btnEtq').onclick = function () { this.classList.toggle('on', APP.toggleLabels()); };
-  $('btnEsq').onclick = function () { this.classList.toggle('on', APP.toggleSchematic()); };
+  function closeMed() { if (!$('medidas').classList.contains('oculto')) { APP.toggleMeasures(); $('btnMed').classList.remove('on'); } }
+  function closeEsq() { if (!$('esquema').classList.contains('oculto')) { APP.toggleSchematic(); $('btnEsq').classList.remove('on'); } }
+  $('btnEsq').onclick = function () { closeMed(); this.classList.toggle('on', APP.toggleSchematic()); };
+  $('btnMed').onclick = function () { closeEsq(); this.classList.toggle('on', APP.toggleMeasures()); };
   $('btnSim').onclick = function () { APP.sim.toggle(); };
   APP.sim.onChange = function (on) {
     $('btnSim').textContent = on ? 'Detener simulación' : 'Iniciar simulación (15 s)';

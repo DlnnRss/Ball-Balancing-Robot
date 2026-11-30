@@ -1,17 +1,10 @@
-/* 04 · MECÁNICA: tablero base, columnas de esquina, zona de electrónica y pivote central. */
+/* 04 · MECÁNICA: tablero base, zona de electrónica y pivote central (las columnas de esquina se quitaron). */
 (function () {
   var M = APP.M, C = APP.COL, c;
 
   c = APP.add('base', 'Tablero base (madera o MDF)', 'm', false);
   APP.box(M.B, M.baseT, M.B, C.base, [0, -M.baseT / 2, 0], c.g);
   c.off.set(40, -M.baseT / 2, M.B / 2);
-
-  c = APP.add('postes', 'Columnas de esquina (×4)', 'm', false);
-  [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (s) {
-    var k = M.B / 2 - M.postS / 2;
-    APP.box(M.postS, M.postH, M.postS, C.post, [s[0] * k, M.postH / 2, s[1] * k], c.g);
-  });
-  c.off.set(M.B / 2 - M.postS / 2, M.postH * 0.6, M.B / 2 - M.postS / 2);
 
   // Zona de referencia donde se acomoda la electrónica (cuadrada, medida desde el panel)
   var zx = -M.B / 2 + 20 + M.zone / 2;

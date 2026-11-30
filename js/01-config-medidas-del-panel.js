@@ -14,7 +14,7 @@ window.APP = { comp: [], legs: [] };   // APP es el espacio común donde cada ar
     crossW: 0.075 * W, crossT: 6, crossY0: 4,           // brazos de la cruz impresa
     ac: 0.46 * W,                                       // del pivote a la punta de la cruz
     B: 1.5 * W, baseT: 12,                              // tablero base (cuadrado)
-    postS: 15, postH: 0.95 * W,                         // columnas de esquina
+    postS: 15, postH: 0.95 * W,                         // (sin uso: se quitaron las columnas)
     Hc: 0.55 * W,                                       // altura del pivote sobre el tablero
     La: 0.16 * W, yArm: 0.25 * W,                       // largo del brazo del servo y altura de su eje
     ball: 0.064 * W,                                    // radio de la bola

@@ -22,13 +22,14 @@
   APP.controls = new THREE.OrbitControls(APP.camera, APP.renderer.domElement);
   APP.controls.enableDamping = true; APP.controls.dampingFactor = 0.08;
   APP.controls.minDistance = 200; APP.controls.maxDistance = 2500;
-  APP.controls.maxPolarAngle = Math.PI / 2 - 0.02;
+  APP.controls.maxPolarAngle = Math.PI;   // permite girar también por debajo de la plataforma
 
-  APP.views = { iso: [560, 460, 640], top: [0, 950, 0.1], front: [0, 160, 950] };
+  APP.views = { iso: [560, 460, 640], top: [0, 950, 0.1], front: [0, 160, 950], under: [240, 28, 240] };   // 'under': mira hacia arriba, bajo la plataforma
   APP.setView = function (k) {
     var p = APP.views[k];
     APP.camera.position.set(p[0], p[1], p[2]);
-    APP.controls.target.set(0, 95, 0);
+    var t = k === 'under' ? [0, 120, 0] : [0, 95, 0];
+    APP.controls.target.set(t[0], t[1], t[2]);
     APP.controls.update();
   };
   APP.resize = function () {

@@ -9,7 +9,7 @@ css/estilos.css ........................... Aspecto de la página (grises, blanc
 js/01-config-medidas-del-panel.js ......... TODAS las medidas, calculadas desde el panel táctil.
 js/02-materiales-y-ayudas.js .............. Colores y funciones para crear cajas, cilindros y esferas.
 js/03-escena-camara-controles.js .......... Escena, luces, cámara, vistas (isométrica/superior/frontal) y giro.
-js/04-mecanica-base-columnas-pivote.js .... Tablero, columnas, zona de electrónica, pivote central.
+js/04-mecanica-base-columnas-pivote.js .... Tablero, zona de electrónica, pivote central (sin columnas de esquina).
 js/05-mecanica-plataforma-cruz-bandeja.js . Plataforma impresa: cruz y bandeja del panel.
 js/06-servos-soportes-brazos-bielas.js .... Servos MG995, soportes, brazos, bielas y rótulas.
 js/07-electronica-panel-esp32-fuente.js ... Panel táctil, ESP32-S3, regleta, entrada DC, condensador, cinta, fuente.
@@ -17,8 +17,15 @@ js/08-simulacion-bola-pid-15s.js .......... Bola, PID y movimiento de los servos
 js/09-etiquetas-nombres.js ................ Botón "Nombres de componentes".
 js/10-panel-visibilidad-componentes.js .... Lista de componentes y filtros (mecánicos, electrónicos, impresas).
 js/11-esquematico-electrico.js ............ Esquemático con los pines del ESP32-S3.
+js/13-medidas-piezas-impresas.js .......... Tabla de medidas de las piezas a imprimir (para Fusion).
 js/12-principal-bucle-y-botones.js ......... Botones y bucle principal (debe cargarse al final).
 lib/ ...................................... Three.js r128 y OrbitControls (copias locales).
 
 PIEZAS EN VERDE (para imprimir en 3D): plataforma (cruz y bandeja), brazos de los servos,
-soportes de los servos y columna del pivote.
+bielas, soportes de los servos y columna del pivote.
+
+QUÉ ARCHIVO TOCAR
+- Vistas y giro de la cámara (incluida la vista bajo la plataforma): js/03 y los botones en index.html.
+- Esquemático (posición de etiquetas, resistencias, regleta, notas): js/11.
+- Medidas para Fusion: js/13 (los valores salen de js/01).
+- Colores de piezas impresas (verde): js/02 (COL.print) y el color usado en js/04, 05 y 06.
