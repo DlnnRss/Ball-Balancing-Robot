@@ -29,7 +29,6 @@
       var y = 85 + 20 * i;
       s += '<circle cx="580" cy="' + y + '" r="3.6" fill="#fff" stroke="#555"/>' + T(572, y + 4, pinName(p), 'end', 10);
     });
-
     // Alimentación del ESP32-S3: por su USB-C, con un cargador de 5 V o la PC (separado de la fuente de los servos)
     s += Rc(480, 530, 40, 14, '#fff', 1.4) + T(500, 541, 'USB-C', 'middle', 9);
     s += Ln(500, 544, 500, 580, 2) + T(512, 566, '+5 V y GND (cable USB)', 'start', 10);

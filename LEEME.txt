@@ -10,8 +10,8 @@ js/01-config-medidas-del-panel.js ......... TODAS las medidas, calculadas desde 
 js/02-materiales-y-ayudas.js .............. Colores y funciones para crear cajas, cilindros y esferas.
 js/03-escena-camara-controles.js .......... Escena, luces, cámara, vistas (isométrica/superior/frontal) y giro.
 js/04-mecanica-base-columnas-pivote.js .... Tablero, zona de electrónica, pivote central (sin columnas de esquina).
-js/05-mecanica-plataforma-cruz-bandeja.js . Plataforma impresa: cruz y bandeja del panel.
-js/06-servos-soportes-brazos-bielas.js .... Servos MG995, soportes, brazos, bielas y rótulas.
+js/05-mecanica-plataforma-cruz-bandeja.js . Plataforma impresa (cruz, bandeja, muescas) y brazo_2 superior.
+js/06-servos-soportes-brazos-bielas.js .... Servos MG995, soportes, brazo_0 (cuerno), brazo_1 (barra) y brazo_2 inferior (pasador).
 js/07-electronica-panel-esp32-fuente.js ... Panel táctil, ESP32-S3, regleta, entrada DC, condensador, cinta, fuente.
 js/08-simulacion-bola-pid-15s.js .......... Bola, PID y movimiento de los servos (velocidad y duración de 15 s).
 js/09-etiquetas-nombres.js ................ Botón "Nombres de componentes".
@@ -21,8 +21,8 @@ js/13-medidas-piezas-impresas.js .......... Tabla de medidas de las piezas a imp
 js/12-principal-bucle-y-botones.js ......... Botones y bucle principal (debe cargarse al final).
 lib/ ...................................... Three.js r128 y OrbitControls (copias locales).
 
-PIEZAS EN VERDE (para imprimir en 3D): plataforma (cruz y bandeja), brazos de los servos,
-bielas, soportes de los servos y columna del pivote.
+PIEZAS EN VERDE (para imprimir en 3D): plataforma (cruz y bandeja), brazo_1 (barra),
+brazo_2 (pasadores), soportes de los servos y columna del pivote. El brazo_0 es el cuerno de fábrica (no se imprime).
 
 QUÉ ARCHIVO TOCAR
 - Vistas y giro de la cámara (incluida la vista bajo la plataforma): js/03 y los botones en index.html.

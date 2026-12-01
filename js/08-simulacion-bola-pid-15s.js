@@ -52,7 +52,7 @@
     // Cinemática de cada servo: se halla el ángulo del brazo para que la biela alcance la punta de la cruz
     APP.legs.forEach(function (L, i) {
       var a = L.a * rad, LA = M.La, LR = M.Ll;
-      rl.set(M.ac * Math.cos(a), 0, -M.ac * Math.sin(a)).applyEuler(eu);
+      rl.set(M.ac * Math.cos(a) + M.bar.z * Math.sin(a), 0, -M.ac * Math.sin(a) + M.bar.z * Math.cos(a)).applyEuler(eu);
       var lx = rl.x * Math.cos(a) - rl.z * Math.sin(a);
       var lz = rl.x * Math.sin(a) + rl.z * Math.cos(a);
       var jy = M.Hc + rl.y;
@@ -62,13 +62,12 @@
       var p1 = al + ac, p2 = al - ac, ph = Math.abs(p1) < Math.abs(p2) ? p1 : p2;   // ángulo del brazo
       L.arm.rotation.z = -ph;
       var tx = M.sx - LA * Math.cos(ph), ty = M.yArm + LA * Math.sin(ph);
-      dv.set(lx - tx, jy - ty, lz);
+      dv.set(lx - tx, jy - ty, lz - M.bar.z);
       var len = dv.length();
-      L.link.position.set((tx + lx) / 2, (ty + jy) / 2, lz / 2);
+      L.link.position.set((tx + lx) / 2, (ty + jy) / 2, (M.bar.z + lz) / 2);
       L.link.scale.y = len / LR;
       L.link.quaternion.setFromUnitVectors(up, dv.normalize());
-      L.ts.position.set(tx, ty, 0);
-      L.jt.position.set(lx, jy, lz);
+      L.pegL.position.set(tx, ty, M.pegL.z);
       S.sv[i] = ph / rad;
     });
   };

@@ -27,4 +27,10 @@ window.APP = { comp: [], legs: [] };   // APP es el espacio común donde cada ar
   M.panelTop = M.crossY0 + M.crossT + M.trayT + M.panelT; // altura de la cara del panel sobre el pivote
   M.bxMax = W / 2 - M.ball;                             // límite de la bola en X sobre el panel
   M.bzMax = D / 2 - M.ball;                             // límite de la bola en Z sobre el panel
+  // Brazos con pasadores: brazo_0 = cuerno del servo (de fábrica), brazo_1 = barra impresa, brazo_2 = pasadores impresos
+  M.horn = { holeD: 2.0, t: 2.5, w: 7 };                  // cuerno de fábrica. MIDE con calibrador el agujero del extremo y corrige holeD
+  M.bar = { w: 7, t: 4, z: -4.3 };                        // brazo_1: ancho, grosor y posición lateral (junto al cuerno)
+  M.pegL = { d: M.horn.holeD - 0.2, len: 8.2, z: -2.2 };  // brazo_2 inferior: pasa por la barra y por el agujero del cuerno
+  M.pegU = { d: 3.0, hole: 3.4, len: 8.3, z: -2.15 };     // brazo_2 superior: entra en la muesca de la plataforma
+  M.lug = { r: 7, t: 4 };                                 // muesca circular de la plataforma (agujero al centro)
 })();
